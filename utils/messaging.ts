@@ -12,6 +12,8 @@ interface ProtocolMap {
   }): string;
   manageWgItems(data: { shareCode: string }): void;
   openTransItemPage(data: { version: string }): void;
+  openPoe2ExportPage(): void;
+  openUpdatePage(): void;
   translatePOE1Item(data: { item: string }): string;
   translatePOE2Item(data: { item: string }): string;
 }

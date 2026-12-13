@@ -41,7 +41,22 @@ function customItemsToCustomData(
     jewels: {},
   };
 
-  for (const [key, value] of Object.entries(customItems.items)) {
+  // 只收集被插槽引用的物品，按插槽序号升序排列；jewels 仅保留字段以兼容接口
+  const socketIndexes = Object.keys(customItems.socketedItems)
+    .map(Number)
+    .sort((a, b) => a - b);
+
+  for (const socketIndex of socketIndexes) {
+    const itemIndex = customItems.socketedItems[socketIndex];
+    if (itemIndex === null || itemIndex === undefined) {
+      continue;
+    }
+
+    const value = customItems.items[itemIndex];
+    if (!value) {
+      continue;
+    }
+
     const item: transformTypes.CustomItem = {
       isText: value.isText,
       isJSON: value.isJSON,
@@ -53,13 +68,7 @@ function customItemsToCustomData(
       item.text = value.data;
     }
 
-    customData.items[Number(key)] = item;
-  }
-
-  for (const [key, value] of Object.entries(customItems.socketedItems)) {
-    if (value !== null) {
-      customData.jewels[Number(key)] = value;
-    }
+    customData.items.push(item);
   }
 
   return customData;

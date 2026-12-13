@@ -30,6 +30,24 @@ export default defineBackground(() => {
     });
   });
 
+  onMessage("openPoe2ExportPage", async () => {
+    browser.windows.create({
+      url: browser.runtime.getURL("/poe2_export.html"),
+      width: 760,
+      height: 520,
+      type: "popup",
+    });
+  });
+
+  onMessage("openUpdatePage", async () => {
+    browser.windows.create({
+      url: browser.runtime.getURL("/update.html"),
+      width: 480,
+      height: 400,
+      type: "popup",
+    });
+  });
+
   onMessage("translatePOE1Item", async (message) => {
     return transformer.translatePOE1Item(message.data);
   });

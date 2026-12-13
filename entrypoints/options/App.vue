@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { defaultSettings, Settings, TranslationTarget } from "@/utils/setting";
 import { Switch } from "@/components/ui/switch";
+import { Button } from "@/components/ui/button";
 
 const settings: Settings = reactive(defaultSettings());
 
@@ -19,6 +20,27 @@ function saveSetting(name: keyof Settings, value: boolean) {
 function saveTranslationTarget(value: TranslationTarget) {
   settings.tranlationDefaultTarget = value;
   browser.storage.local.set({ tranlationDefaultTarget: value });
+}
+
+const clearCustomItemsMessage = ref("");
+
+async function clearCustomItems() {
+  if (!window.confirm("确定要清除所有自定义物品吗？该操作不可撤销。")) {
+    return;
+  }
+
+  const values = await browser.storage.local.get(null);
+  const keys = Object.keys(values).filter((key) =>
+    key.startsWith("customItems:"),
+  );
+  if (keys.length > 0) {
+    await browser.storage.local.remove(keys);
+  }
+
+  clearCustomItemsMessage.value = `已清除 ${keys.length} 个角色的自定义物品`;
+  setTimeout(() => {
+    clearCustomItemsMessage.value = "";
+  }, 2000);
 }
 
 onMounted(async () => {
@@ -64,6 +86,20 @@ onMounted(async () => {
         "
         size="sm"
       />
+    </div>
+    <div class="flex items-center justify-between mb-4">
+      <span class="text-sm">清除自定义物品</span>
+      <div class="flex items-center gap-2">
+        <span
+          v-if="clearCustomItemsMessage"
+          class="text-xs text-muted-foreground"
+        >
+          {{ clearCustomItemsMessage }}
+        </span>
+        <Button variant="outline" size="sm" @click="clearCustomItems">
+          清除
+        </Button>
+      </div>
     </div>
     <hr class="border-border mb-4" />
     <h2 class="text-lg font-medium mb-3">物品翻译</h2>

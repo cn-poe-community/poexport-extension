@@ -84,7 +84,12 @@ const loadFromStorage = async () => {
       items.value = array;
 
       if (customItems.socketedItems) {
-        socketItems.value = customItems.socketedItems;
+        // 只保留当前插槽列表中存在的序号，丢弃旧版本遗留的插槽数据
+        const socketedItems: Record<number, number | null> = {};
+        sockets.forEach((_, index) => {
+          socketedItems[index] = customItems.socketedItems[index] ?? null;
+        });
+        socketItems.value = socketedItems;
       }
     }
   } catch (error) {
@@ -350,6 +355,9 @@ const saveItem = () => {
     <!-- 右侧：物品 -->
     <div class="w-1/2 p-3">
       <h2 class="text-base font-semibold mb-3">物品</h2>
+      <p class="mb-3 text-xs text-muted-foreground">
+        国服API的珠宝数据存在异常，导致破坏Build数据的完整性。你可以手动添加珠宝，导出服务会自动启用。
+      </p>
       <!-- 物品栏 -->
       <div class="mb-3">
         <Empty v-if="items.length === 0">

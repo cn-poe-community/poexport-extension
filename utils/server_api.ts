@@ -5,6 +5,7 @@ const URL_POE1_TRANSFORM = "/v1/poe1/building";
 const URL_POE2_TRANSFORM = "/v1/poe2/building";
 const URL_POE1_TRANSLATE = "/v1/poe1/translate";
 const URL_POE2_TRANSLATE = "/v1/poe2/translate";
+const URL_UPDATE_LATEST = "/v1/update/latest";
 
 const HTTP_TIMEOUT = 5000;
 
@@ -24,6 +25,38 @@ interface TranslateResponse extends APIResponse {
   data?: {
     item: string;
   };
+}
+
+export interface UpdateRelease {
+  version: string;
+  notes?: string;
+}
+
+interface UpdateResponse extends APIResponse {
+  data?: UpdateRelease;
+}
+
+export async function getLatestRelease(): Promise<UpdateRelease> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), HTTP_TIMEOUT);
+  let response = undefined;
+  try {
+    response = await fetch(TRANSFORMER_HOST + URL_UPDATE_LATEST, {
+      signal: controller.signal,
+    });
+  } catch (err) {
+    throw new Error("请求失败，检查网络连接，刷新重试或联系开发者");
+  } finally {
+    clearTimeout(timeoutId);
+  }
+
+  if (!response.ok) {
+    const apiResponse = (await response.json()) as UpdateResponse;
+    throw new Error(apiResponse.message);
+  }
+
+  const apiResponse = (await response.json()) as UpdateResponse;
+  return apiResponse.data!;
 }
 
 export async function createPOE1Build(data: {
