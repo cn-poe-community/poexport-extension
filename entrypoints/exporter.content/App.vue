@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import Exporter from "./Exporter.vue";
-import { GetItemsResult, GetPassiveSkillsResult } from "cn-poe-utils/api";
+import {
+  GetItemsResult,
+  GetPassiveSkillsResult,
+} from "@/utils/poe_api/poe1/index";
 import { sendMessage } from "@/utils/messaging";
 
 async function createBuilding(

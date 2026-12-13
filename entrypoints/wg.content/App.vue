@@ -5,11 +5,11 @@ import {
   getRoleInfo,
   getSkills,
   getTalentTree,
-} from "@/utils/poe2_wg_api";
+} from "@/utils/poe_api/poe2_wg";
 import { ref } from "vue";
 import { sendMessage } from "@/utils/messaging";
 import { CustomItems } from "../wg_items/App.vue";
-import { transformTypes } from "cn-poe2-utils/api";
+import { transformTypes } from "@/utils/poe_api/poe2";
 
 const pattern = new RegExp("/helper/poe2/[^/]*#/share/([^/?]+)");
 

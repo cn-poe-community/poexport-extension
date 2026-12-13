@@ -1,4 +1,4 @@
-import { type itemTypes } from "cn-poe2-utils/api";
+import { type itemTypes } from "@/utils/poe_api/poe2";
 
 interface ItemPackage {
   id: string;

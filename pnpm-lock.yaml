@@ -26,12 +26,6 @@ importers:
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
-      cn-poe-utils:
-        specifier: link:D:/Repositories/cn-poe-utils
-        version: link:../cn-poe-utils
-      cn-poe2-utils:
-        specifier: link:D:/Repositories/cn-poe2-utils
-        version: link:../cn-poe2-utils
       reka-ui:
         specifier: ^2.9.10
         version: 2.9.10(vue@3.5.38(typescript@5.9.3))

@@ -2,7 +2,7 @@ import {
   GetCharactersResult,
   GetItemsResult,
   GetPassiveSkillsResult,
-} from "cn-poe-utils/api";
+} from "./poe1/index.js";
 
 export const POE_SITE_TENCENT = "https://poe.game.qq.com";
 

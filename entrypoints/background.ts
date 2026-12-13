@@ -1,5 +1,5 @@
 import { onMessage } from "../utils/messaging";
-import * as transformer from "@/utils/transformer_api";
+import * as transformer from "@/utils/server_api";
 
 export default defineBackground(() => {
   onMessage("createPOE1Build", (message) => {

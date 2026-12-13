@@ -24,3 +24,5 @@ web-ext.config.ts
 *.njsproj
 *.sln
 *.sw?
+utils/poe_api/poe1/__tests__
+utils/poe_api/poe2/__tests__

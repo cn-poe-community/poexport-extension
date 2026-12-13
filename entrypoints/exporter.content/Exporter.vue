@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, reactive, ref, onMounted } from "vue";
-import * as PoeApi from "@/utils/poe1_api";
+import * as PoeApi from "@/utils/poe_api/poe1";
 import {
   Character,
   GetCharactersResult,
   GetItemsResult,
-} from "cn-poe-utils/api";
+} from "@/utils/poe_api/poe1/index";
 
 const props = defineProps(["createBuilding", "startup"]);
 

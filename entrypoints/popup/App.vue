@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import Button from "@/components/ui/button/Button.vue";
-import { profile, POE_SITE_TENCENT } from "@/utils/poe1_api";
+import { profile, POE_SITE_TENCENT } from "@/utils/poe_api/poe1";
 import { ref, onMounted } from "vue";
 import { browser } from "wxt/browser";
 import { sendMessage } from "@/utils/messaging";
